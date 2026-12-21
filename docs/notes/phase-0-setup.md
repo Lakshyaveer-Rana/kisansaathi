@@ -23,3 +23,29 @@
   A: `.env` has real secrets, so it stays on my machine. `.env.example` lists the same variable names with dummy values. Anyone who clones the project can see what they need to configure.
 - Q: Why did you choose the MIT license?
   A: It is short and well known, and it lets others use the code as long as they keep the copyright notice. Without a license, others have no clear permission to reuse the code.
+
+## 0.2 — Backend skeleton
+**What I built:** A FastAPI app with a `GET /health` endpoint. Settings come from environment variables through pydantic-settings, and there are six tests.
+
+**Why this approach:** I used the folder layout from my plan from the start: a thin router, a Pydantic schema for the response, and all configuration in one file. `create_app(settings)` builds the app from the settings I pass in, so tests can use their own settings and don't depend on my `.env` file.
+
+**Alternatives considered:**
+- Flask: simple, but I would have to add validation and API docs myself. FastAPI gives me both from type hints.
+- Django: has a lot built in, such as an admin site and templates, but I only need an API because my frontend is a separate React app.
+- Reading `os.environ` directly: no type checks, so a wrong value would only fail later, when it is used.
+
+**Trade-offs / limitations:** `/health` only shows that the API process is running. It does not check the database, which doesn't exist yet. Runtime and test packages share one `requirements.txt`, so production will install a few packages it doesn't need. Only direct dependencies are pinned, so the packages they depend on can still change version.
+
+**Problems hit and fixes:** The tests passed but showed a warning that `httpx` is deprecated for Starlette's test client. I checked that the suggested replacement, `httpx2`, was listed by Starlette and FastAPI themselves, then switched to it. The tests now pass with warnings treated as errors.
+
+**Likely interview questions:**
+- Q: Why did you choose FastAPI?
+  A: It checks request and response data using Python type hints and creates the API docs automatically. My ML code is also in Python, so the model and the API can live in one app.
+- Q: What is a health check for?
+  A: It is a small endpoint that hosting platforms call to see if the app is alive. If it stops answering, the platform can restart the app or stop sending traffic to it. Mine is simple on purpose, so it stays fast.
+- Q: How do you manage configuration and secrets?
+  A: All settings are in one pydantic-settings class that reads environment variables, or a `.env` file on my machine. Values are checked at startup, so a mistake like `ENVIRONMENT=prodution` stops the app straight away with a clear error. `.env` is never committed.
+- Q: What is CORS and why do you need it?
+  A: Browsers stop a page on one origin from reading responses from another origin unless the server allows it. My frontend and API run on different ports, so they are different origins. I list the allowed frontend addresses in the settings. CORS is a browser rule and does not replace authentication.
+- Q: Why use a `create_app` function instead of only a global `app`?
+  A: It lets each test build an app with its own settings. The real server still uses one global `app`, created from the environment.

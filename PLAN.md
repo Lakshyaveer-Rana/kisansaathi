@@ -26,7 +26,7 @@
 | Layer | Choice |
 |---|---|
 | Frontend | Vite + React + TypeScript, Tailwind, TanStack Query, Recharts, react-i18next, vite-plugin-pwa |
-| Backend | Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2 + Alembic |
+| Backend | Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2 + Alembic |
 | Database | PostgreSQL (Neon or Render free tier); SQLite allowed for local tests |
 | Jobs | APScheduler (daily price pull, forecast refresh) |
 | ML training | PyTorch + timm on Kaggle/Colab GPU |
@@ -85,7 +85,7 @@ Each task is small enough to finish, test, commit and push in one sitting.
 
 ### Phase 0: Setup · *~1 day*
 - [x] 0.1 Create GitHub repo, `.gitignore` (Python, Node, `ml/data/*` except its README, `.env`, `*.onnx` except `backend/app/ml/model.onnx` if < 50 MB), MIT license
-- [ ] 0.2 Backend skeleton: FastAPI app, `/health`, config via pydantic-settings, `.env.example`
+- [x] 0.2 Backend skeleton: FastAPI app, `/health`, config via pydantic-settings, `.env.example`
 - [ ] 0.3 Frontend skeleton: Vite + React + TS + Tailwind, routing, i18n setup with `en`, `hi`, `mr`
 - [ ] 0.4 PostgreSQL connection + Alembic initialised
 - [ ] 0.5 CI workflow: ruff + pytest + eslint + vitest
@@ -237,6 +237,7 @@ Core concepts each phase must explain in its notes:
 |---|---|---|
 | 2026-12-21 | Plan created | — |
 | 2026-12-21 | 0.1 | `.gitignore` and MIT license added; ignore rules checked with `git check-ignore`. Chose `ruff format` over black. |
+| 2026-12-21 | 0.2 | FastAPI skeleton with `/health`, settings and 6 tests. Moved from Python 3.11 to 3.13. |
 
 ---
 
