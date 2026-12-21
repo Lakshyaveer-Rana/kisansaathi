@@ -1,0 +1,51 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Local test databases
+*.db
+*.sqlite3
+
+# --- Node / Vite ---
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/coverage/
+*.tsbuildinfo
+*.log
+
+# --- Datasets ---
+# Ignore the contents, not the folder: Git cannot re-include a file
+# whose parent folder is ignored.
+ml/data/*
+!ml/data/README.md
+
+# --- Model files ---
+*.pt
+*.pth
+*.ckpt
+*.onnx
+# The one model we serve. Commit it only if it is under 50 MB.
+!backend/app/ml/model.onnx
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

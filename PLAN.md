@@ -36,7 +36,7 @@
 | Speech | Whisper (hosted API first; `faster-whisper` optional) |
 | Payments | Razorpay **test mode** only |
 | Auth | Phone OTP (Firebase Auth, or a mock OTP in dev) + JWT; roles: farmer / consumer / admin |
-| Quality | ruff, black, pytest, mypy (backend); eslint, prettier, vitest (frontend) |
+| Quality | ruff (lint + format), pytest, mypy (backend); eslint, prettier, vitest (frontend) |
 | CI | GitHub Actions: lint + tests on every push |
 | Deploy | API → Render, Frontend → Vercel |
 
@@ -84,7 +84,7 @@ Each task is small enough to finish, test, commit and push in one sitting.
 **Definition of done for every task:** code works → tests pass → notes updated (§6) → committed and pushed (§7) → checkbox ticked here.
 
 ### Phase 0: Setup · *~1 day*
-- [ ] 0.1 Create GitHub repo, `.gitignore` (Python, Node, `ml/data/`, `.env`, `*.onnx` except `backend/app/ml/model.onnx` if < 50 MB), MIT license
+- [x] 0.1 Create GitHub repo, `.gitignore` (Python, Node, `ml/data/*` except its README, `.env`, `*.onnx` except `backend/app/ml/model.onnx` if < 50 MB), MIT license
 - [ ] 0.2 Backend skeleton: FastAPI app, `/health`, config via pydantic-settings, `.env.example`
 - [ ] 0.3 Frontend skeleton: Vite + React + TS + Tailwind, routing, i18n setup with `en`, `hi`, `mr`
 - [ ] 0.4 PostgreSQL connection + Alembic initialised
@@ -236,6 +236,7 @@ Core concepts each phase must explain in its notes:
 | Date | Task(s) | Notes |
 |---|---|---|
 | 2026-12-21 | Plan created | — |
+| 2026-12-21 | 0.1 | `.gitignore` and MIT license added; ignore rules checked with `git check-ignore`. Chose `ruff format` over black. |
 
 ---
 
