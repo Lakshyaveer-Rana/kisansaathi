@@ -86,10 +86,11 @@ Each task is small enough to finish, test, commit and push in one sitting.
 ### Phase 0: Setup · *~1 day*
 - [x] 0.1 Create GitHub repo, `.gitignore` (Python, Node, `ml/data/*` except its README, `.env`, `*.onnx` except `backend/app/ml/model.onnx` if < 50 MB), MIT license
 - [x] 0.2 Backend skeleton: FastAPI app, `/health`, config via pydantic-settings, `.env.example`
-- [ ] 0.3 Frontend skeleton: Vite + React + TS + Tailwind, routing, i18n setup with `en`, `hi`, `mr`
+- [x] 0.3 Frontend skeleton: Vite + React + TS + Tailwind, routing, i18n setup with `en`, `hi`, `mr`
 - [ ] 0.4 PostgreSQL connection + Alembic initialised
 - [ ] 0.5 CI workflow: ruff + pytest + eslint + vitest
 - [ ] 0.6 `docs/` folder with empty `architecture.md`, `decisions.md`, `metrics.md`, `notes/`
+- [x] 0.7 Visual design: "Khet meets Haat" theme, app shell and Home page, documented in `DESIGN.md`
 - **Exit:** `/health` returns OK locally, CI is green.
 
 ### Phase 1: Crop Doctor · *~5 days*
@@ -238,6 +239,8 @@ Core concepts each phase must explain in its notes:
 | 2026-12-21 | Plan created | — |
 | 2026-12-21 | 0.1 | `.gitignore` and MIT license added; ignore rules checked with `git check-ignore`. Chose `ruff format` over black. |
 | 2026-12-21 | 0.2 | FastAPI skeleton with `/health`, settings and 6 tests. Moved from Python 3.11 to 3.13. |
+| 2026-12-21 | 0.3 | React skeleton with routing, three languages and 12 tests. Pinned TypeScript 6.0. Hindi and Marathi text still needs a fluent check. |
+| 2026-12-21 | 0.7 | "Khet meets Haat" theme, app shell and Home page with sample data, plus `DESIGN.md`. 23 frontend tests. |
 
 ---
 

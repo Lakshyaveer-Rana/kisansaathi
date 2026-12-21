@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "KisanSaathi",
+    "nameDevanagari": "किसान साथी"
+  },
+  "nav": {
+    "label": "मुख्य मेनू",
+    "home": "होम"
+  },
+  "language": {
+    "label": "भाषा"
+  },
+  "common": {
+    "comingSoon": "जल्द आ रहा है"
+  },
+  "crops": {
+    "onion": "प्याज",
+    "tomato": "टमाटर",
+    "potato": "आलू",
+    "soybean": "सोयाबीन"
+  },
+  "units": {
+    "perQuintal": "₹{{price}}/क्विंटल",
+    "perKg": "₹{{price}}/किलो"
+  },
+  "hero": {
+    "greeting": "राम राम",
+    "headline": "खेती से बाज़ार\u00a0तक, आपका साथी",
+    "checkCrop": "फसल जाँचें",
+    "buyFresh": "ताज़ा खरीदें",
+    "askByVoice": "बोलकर पूछें"
+  },
+  "ticker": {
+    "sampleLabel": "नमूना भाव",
+    "pause": "भाव रोकें",
+    "play": "भाव चलाएँ",
+    "up": "बढ़ा",
+    "down": "घटा"
+  },
+  "tiles": {
+    "label": "आप क्या कर सकते हैं",
+    "cropDoctor": {
+      "title": "फसल डॉक्टर",
+      "line": "फोटो खींचो, बीमारी जानो"
+    },
+    "prices": {
+      "title": "मंडी भाव",
+      "line": "कब बेचें, यह जानें"
+    },
+    "market": {
+      "title": "सीधा बाज़ार",
+      "line": "बिचौलिया हटाओ, सही दाम पाओ"
+    }
+  },
+  "howItWorks": {
+    "title": "यह कैसे काम करता है",
+    "photo": "फोटो लें",
+    "advice": "अपनी भाषा में सलाह पाएँ",
+    "sell": "सही दाम पर बेचें"
+  },
+  "produce": {
+    "title": "खेत से सीधे आपकी थाली तक",
+    "sampleLabel": "नमूना सूची",
+    "distance": "{{km}} किमी दूर",
+    "mandiPrice": "मंडी भाव",
+    "ourPrice": "हमारा दाम",
+    "shopPrice": "दुकान का दाम",
+    "farmerEarns": "किसान को {{percent}}% ज़्यादा",
+    "youSave": "आपकी {{percent}}% बचत",
+    "explore": "बाज़ार देखें"
+  },
+  "trust": {
+    "label": "किसान साथी क्यों",
+    "noMiddlemen": "कोई बिचौलिया नहीं",
+    "fairPrice": "किसानों को सही दाम",
+    "fresh": "ग्राहकों के लिए ताज़ा",
+    "languages": "मराठी · हिंदी · अंग्रेज़ी"
+  },
+  "footer": {
+    "madeWith": "भारतीय किसानों के लिए ❤️ से बनाया"
+  },
+  "cropDoctor": {
+    "title": "फसल डॉक्टर",
+    "description": "पत्ती की फोटो लें और फसल की बीमारी पहचानें।"
+  },
+  "prices": {
+    "title": "भाव",
+    "description": "मंडी के भाव देखें और जानें कि अभी बेचें या रुकें।"
+  },
+  "market": {
+    "title": "बाज़ार",
+    "description": "अपनी उपज सही दाम पर सीधे ग्राहकों को बेचें।"
+  },
+  "notFound": {
+    "title": "पेज नहीं मिला",
+    "backHome": "होम पेज पर जाएँ"
+  }
+}

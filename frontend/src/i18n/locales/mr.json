@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "KisanSaathi",
+    "nameDevanagari": "किसान साथी"
+  },
+  "nav": {
+    "label": "मुख्य मेनू",
+    "home": "होम"
+  },
+  "language": {
+    "label": "भाषा"
+  },
+  "common": {
+    "comingSoon": "लवकरच येत आहे"
+  },
+  "crops": {
+    "onion": "कांदा",
+    "tomato": "टोमॅटो",
+    "potato": "बटाटा",
+    "soybean": "सोयाबीन"
+  },
+  "units": {
+    "perQuintal": "₹{{price}}/क्विंटल",
+    "perKg": "₹{{price}}/किलो"
+  },
+  "hero": {
+    "greeting": "नमस्कार",
+    "headline": "शेतापासून बाजारापर्यंत, तुमचा साथी",
+    "checkCrop": "पीक तपासा",
+    "buyFresh": "ताजे खरेदी करा",
+    "askByVoice": "बोलून विचारा"
+  },
+  "ticker": {
+    "sampleLabel": "नमुना भाव",
+    "pause": "भाव थांबवा",
+    "play": "भाव सुरू करा",
+    "up": "वाढला",
+    "down": "घटला"
+  },
+  "tiles": {
+    "label": "तुम्ही काय करू शकता",
+    "cropDoctor": {
+      "title": "पीक डॉक्टर",
+      "line": "फोटो काढा, रोग ओळखा"
+    },
+    "prices": {
+      "title": "बाजारभाव",
+      "line": "कधी विकायचे ते जाणून घ्या"
+    },
+    "market": {
+      "title": "थेट बाजार",
+      "line": "मध्यस्थ टाळा, योग्य भाव मिळवा"
+    }
+  },
+  "howItWorks": {
+    "title": "हे कसे काम करते",
+    "photo": "फोटो काढा",
+    "advice": "तुमच्या भाषेत सल्ला मिळवा",
+    "sell": "योग्य भावात विका"
+  },
+  "produce": {
+    "title": "शेतातून थेट तुमच्या ताटात",
+    "sampleLabel": "नमुना यादी",
+    "distance": "{{km}} किमी अंतरावर",
+    "mandiPrice": "बाजारभाव",
+    "ourPrice": "आमचा भाव",
+    "shopPrice": "दुकानातील भाव",
+    "farmerEarns": "शेतकऱ्याला {{percent}}% जास्त",
+    "youSave": "तुमची {{percent}}% बचत",
+    "explore": "बाजार पाहा"
+  },
+  "trust": {
+    "label": "किसान साथी का",
+    "noMiddlemen": "मध्यस्थ नाहीत",
+    "fairPrice": "शेतकऱ्यांना योग्य भाव",
+    "fresh": "ग्राहकांसाठी ताजे",
+    "languages": "मराठी · हिंदी · इंग्रजी"
+  },
+  "footer": {
+    "madeWith": "भारतीय शेतकऱ्यांसाठी ❤️ ने बनवले"
+  },
+  "cropDoctor": {
+    "title": "पीक डॉक्टर",
+    "description": "पानाचा फोटो काढा आणि पिकावरील रोग ओळखा."
+  },
+  "prices": {
+    "title": "भाव",
+    "description": "बाजारभाव पाहा आणि आता विकावे की थांबावे ते जाणून घ्या."
+  },
+  "market": {
+    "title": "बाजार",
+    "description": "तुमचा शेतमाल योग्य भावात थेट ग्राहकांना विका."
+  },
+  "notFound": {
+    "title": "पेज सापडले नाही",
+    "backHome": "होम पेजवर जा"
+  }
+}
