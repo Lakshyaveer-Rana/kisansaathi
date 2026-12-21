@@ -1,0 +1,9 @@
+# Runtime
+fastapi==0.168.4
+pydantic-settings==2.16.4
+uvicorn[standard]==0.58.0
+
+# Development and tests
+httpx2==2.18.1
+pytest==9.2.0
+ruff==0.17.8
