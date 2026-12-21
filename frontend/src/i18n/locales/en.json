@@ -1,0 +1,98 @@
+{
+  "app": {
+    "name": "KisanSaathi",
+    "nameDevanagari": "किसान साथी"
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "Home"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "common": {
+    "comingSoon": "Coming soon"
+  },
+  "crops": {
+    "onion": "Onion",
+    "tomato": "Tomato",
+    "potato": "Potato",
+    "soybean": "Soybean"
+  },
+  "units": {
+    "perQuintal": "₹{{price}}/qtl",
+    "perKg": "₹{{price}}/kg"
+  },
+  "hero": {
+    "greeting": "Namaste",
+    "headline": "From farm to market, your companion",
+    "checkCrop": "Check Crop",
+    "buyFresh": "Buy Fresh",
+    "askByVoice": "Ask by voice"
+  },
+  "ticker": {
+    "sampleLabel": "Sample prices",
+    "pause": "Pause prices",
+    "play": "Move prices",
+    "up": "up",
+    "down": "down"
+  },
+  "tiles": {
+    "label": "What you can do",
+    "cropDoctor": {
+      "title": "Crop Doctor",
+      "line": "Take a photo, know the disease"
+    },
+    "prices": {
+      "title": "Mandi Prices",
+      "line": "Know when to sell"
+    },
+    "market": {
+      "title": "Direct Market",
+      "line": "Remove the middleman, get the right price"
+    }
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "photo": "Take a photo",
+    "advice": "Get advice in your language",
+    "sell": "Sell at a fair price"
+  },
+  "produce": {
+    "title": "From the farm straight to your plate",
+    "sampleLabel": "Sample listings",
+    "distance": "{{km}} km away",
+    "mandiPrice": "Mandi price",
+    "ourPrice": "Our price",
+    "shopPrice": "Shop price",
+    "farmerEarns": "Farmer earns {{percent}}% more",
+    "youSave": "You save {{percent}}%",
+    "explore": "Explore Market"
+  },
+  "trust": {
+    "label": "Why KisanSaathi",
+    "noMiddlemen": "No middlemen",
+    "fairPrice": "Fair price for farmers",
+    "fresh": "Fresh for consumers",
+    "languages": "Marathi · Hindi · English"
+  },
+  "footer": {
+    "madeWith": "Made with ❤️ for Indian farmers"
+  },
+  "cropDoctor": {
+    "title": "Crop Doctor",
+    "description": "Take a photo of a leaf to identify crop disease."
+  },
+  "prices": {
+    "title": "Prices",
+    "description": "See mandi prices and find out whether to sell now or wait."
+  },
+  "market": {
+    "title": "Market",
+    "description": "Sell your produce directly to customers at a fair price."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Go to the home page"
+  }
+}

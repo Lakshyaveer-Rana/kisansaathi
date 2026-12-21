@@ -49,3 +49,59 @@
   A: Browsers stop a page on one origin from reading responses from another origin unless the server allows it. My frontend and API run on different ports, so they are different origins. I list the allowed frontend addresses in the settings. CORS is a browser rule and does not replace authentication.
 - Q: Why use a `create_app` function instead of only a global `app`?
   A: It lets each test build an app with its own settings. The real server still uses one global `app`, created from the environment.
+
+## 0.3 — Frontend skeleton
+**What I built:** A React and TypeScript app with a shared header, five routes and a language switcher for English, Hindi and Marathi. The three module pages are placeholders for now. There are 12 tests.
+
+**Why this approach:** I set up translations before building real pages, because adding them later would mean editing every page. The layout starts from phone size, since most farmers will open it on a phone.
+
+**Alternatives considered:**
+- Next.js: useful for server rendering, but my backend is already FastAPI and I don't need a second server.
+- Plain CSS or a component library: Tailwind lets me style quickly without a large set of ready-made components to override.
+- Oxlint, which the Vite template now includes: faster, but ESLint is in my plan and is more widely known.
+
+**Trade-offs / limitations:** All three languages load at once. That is fine while the files are small, but I could load them on demand later. The Hindi and Marathi text still needs a check by a fluent speaker. The hosting service must send every path to `index.html`, or refreshing `/market` will show a 404. I will set that up when I deploy.
+
+**Problems hit and fixes:**
+- The Vite template installed TypeScript 7, but `typescript-eslint` only supports versions below 6.1. I checked this before installing and pinned TypeScript 6.0.
+- Git on Windows changes line endings to CRLF, and Prettier expects LF, so the format check would fail after a fresh checkout. I added a `.gitattributes` file that keeps LF everywhere.
+
+**Likely interview questions:**
+- Q: How does the translation system work?
+  A: Every piece of text has a key, like `market.title`. Each language has a JSON file with the text for those keys. Components ask for the key, and i18next returns the text in the current language. When the language changes, React renders the page again.
+- Q: How do you make sure no translation is missing?
+  A: A test compares the keys in the Hindi and Marathi files with the English file and fails if they differ. TypeScript also knows the English keys, so a mistyped key fails the build. If something still slips through, the app shows English.
+- Q: What is client-side routing?
+  A: The browser loads one HTML page, and React Router swaps the content when the URL changes. Moving between pages doesn't need a full reload, so it feels fast. The server has to return the same `index.html` for every path.
+- Q: Why do you update the `lang` attribute on the page?
+  A: Screen readers use it to choose the right pronunciation, and browsers use it to pick suitable fonts. Without it, Marathi text could be read out as if it were English.
+- Q: Why did you use TypeScript?
+  A: It finds mistakes like wrong property names before the code runs. It also makes changes safer, because the compiler shows me every place that needs an update.
+
+## 0.7 — Visual design: "Khet meets Haat"
+**What I built:** A farm and village market theme for the app shell and Home page. It has my own Warli-style SVG artwork, a bottom menu on phones, a price ticker, feature tiles and sample produce cards. The rules are written down in `DESIGN.md`.
+
+**Why this approach:** The app has two audiences, farmers and city customers, so it has to feel familiar and also look trustworthy. I used SVG and CSS instead of photos and animation libraries, because many farmers use cheap phones on slow networks.
+
+**Alternatives considered:**
+- Framer Motion: easier for complex animation, but it adds JavaScript for effects that CSS can do.
+- Stock photos: look rich, but are much larger and don't give the app its own identity.
+- Separate menus for phone and desktop: simple to write, but there would be two menus to maintain. I used one menu and changed its position with CSS.
+
+**Trade-offs / limitations:** The first visit downloads about 435 KB, and around 270 KB of that is fonts, mostly Devanagari. Prices, farmers and listings are sample data and are labelled that way. The mic button only shows "Coming soon". Emojis look different on each phone.
+
+**Problems hit and fixes:**
+- Some of the first colour choices were hard to read. Turmeric text on cream had a contrast of only 1.9, and the target is 4.5. I measured every pair, moved that text onto a turmeric background, and added a darker terracotta.
+- The first crop drawings looked like cactuses. I redrew them with leaf shapes and grain heads after looking at screenshots.
+
+**Likely interview questions:**
+- Q: Why do you animate only `transform` and `opacity`?
+  A: The browser can usually handle these on the GPU without working out the page layout again. Animating things like width or top forces a new layout on every frame, which looks jerky on a cheap phone.
+- Q: How does the scroll animation work without a library?
+  A: I use IntersectionObserver, which tells me when an element enters the screen. A small React hook then changes a data attribute, and CSS does the animation. After that the observer is disconnected.
+- Q: What is `prefers-reduced-motion`?
+  A: It is a system setting for people who get dizzy or distracted by movement. All my decorative animation is inside one media query, so none of it runs when the setting is on. The ticker becomes a normal row that you can swipe.
+- Q: How does the ticker loop without a jump?
+  A: The price list is repeated four times in a row. The row slides left by exactly half its width, which is two lists, and then starts again. The start and end look the same, so you can't see the restart. The copies are hidden from screen readers.
+- Q: How did you make sure the colours are readable?
+  A: I calculated the WCAG contrast ratio for each text and background pair. Normal text should be at least 4.5 to 1. The results are in `DESIGN.md`, along with the pairs I must not use.
